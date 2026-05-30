@@ -31,16 +31,9 @@ Fill in:
 
 After saving, note your **Client ID** and generate a **Client Secret**.
 
-### Add the mobile app callback URL
-
-In the OAuth app's settings, click **Add another** next to the callback URL and add:
-
-```
-http://127.0.0.1
-```
-
-GitHub ignores the port number for loopback addresses, so this single entry covers all
-ports the TaigaMobileNova app may use. No second OAuth app is needed.
+> **Mobile app:** no extra callback URL is needed. TaigaMobileNova opens GitHub auth in an
+> in-app WebView and intercepts the redirect before it loads, so the app and the web share
+> the same single callback URL.
 
 ---
 
@@ -178,4 +171,4 @@ docker compose down && docker compose up -d
 |---|---|---|
 | `taiga-front` | Entrypoint skips template rendering if `conf.json` already exists (it always does) | Mount a custom `conf.json` with `gitHubClientId` and `contribPlugins` set |
 | `taiga-back` | Activates GitHub auth only when `PUBLIC_REGISTER_ENABLED=True` | Mount a patched `config.py` that removes that condition |
-| GitHub OAuth App | Only has the web callback URL by default | Add `http://127.0.0.1` as a second callback URL for mobile app support |
+| GitHub OAuth App | One callback URL slot — must be shared between web and mobile | Set it to your domain; the mobile app reuses it via WebView interception |
